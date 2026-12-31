@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE ONE APP, stage 2 (his order 2026-12-30: "they all run inide oopengoal like changing disc"; plan jak\ONE-APP-PLAN.md). Each port that has moved inside gets its
+     game screen here, in a PROCESS OF ITS OWN that ends with the game: nothing of one game is left when the next starts. Code: src/ports/java, libraries: src/ports-jni. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <application>
+        <activity android:name="com.oasis.azkaban.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":azkaban"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.kh.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":kh"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.ffx.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":ffx"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.deadlocked.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":deadlocked"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.gow.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":gow"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.sly3.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":sly3"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.sotc.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":sotc"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.okami.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":okami"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.hp5.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":hp5"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.gta3.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":gta3"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.simpsons.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":simpsons"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <activity android:name="com.oasis.tak.GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":tak"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+    </application>
+</manifest>

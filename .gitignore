@@ -1,0 +1,14 @@
+*.so
+*.a
+*.iso
+*.ps2
+*.mp4
+*.wav
+*.ogg
+*.png
+*.jpg
+*.webp
+*.apk
+*.jks
+local.properties
+build/

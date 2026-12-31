@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jak and Daxter Collection Edition. No storage permission. INTERNET is only for the Mods page of the launcher (Mods.java: mod lists and
+     mod downloads from GitHub, https only), when that page is open or a button on it is pressed; its "Online mods" switch turns it off;
+     and for the Versions tab: OpenGOAL's public release list from api.github.com, when that tab is opened or "keep updated" is on.
+     No cleartext traffic. The game data (built on the PC from his own game, pushed over the
+     cable) and the saves live in this app's own folder (Android/data/com.oasis.jak/files). OpenGL ES 3.2 is what the engine draws through. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:glEsVersion="0x00030002" android:required="true" />
+    <!-- THE HUB, stage 1 (his order 2026-12-30, jak\ONE-APP-PLAN.md): the launcher lists his other phone ports and starts them. Android 11+ only lets an app see the
+         packages it names here. Only our own apps. -->
+    <queries>
+        <package android:name="com.oasis.ffx" />
+        <package android:name="com.oasis.deadlocked" />
+        <package android:name="com.oasis.azkaban" />
+        <package android:name="com.oasis.kh" />
+        <package android:name="com.oasis.gow" />
+        <package android:name="com.oasis.sly3" />
+        <package android:name="com.oasis.sotc" />
+        <package android:name="com.oasis.okami" />
+        <package android:name="com.oasis.hp5" />
+        <package android:name="com.oasis.gta3" />
+        <package android:name="com.oasis.simpsons" />
+        <package android:name="com.oasis.tak" />
+    </queries>
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:isGame="true" android:appCategory="game" android:largeHeap="true"
+        android:allowBackup="false" android:usesCleartextTraffic="false" android:extractNativeLibs="true" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <!-- What opens first: the pre-launcher (OpenGOAL's launcher laid out for the phone), then Play. -->
+        <activity android:name=".LauncherActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <!-- exported only so a test can start the game over the cable. Its own process: the engine ends by ending its process. -->
+        <activity android:name=".GameActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:process=":game"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|smallestScreenSize" />
+        <!-- "Open ... Folder" the Android way: the app's own files folder as a place in the system Files app (FilesProvider.java). Only the system may ask. -->
+        <provider android:name=".FilesProvider" android:authorities="${applicationId}.files" android:exported="true" android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER" /></intent-filter>
+        </provider>
+    </application>
+</manifest>
